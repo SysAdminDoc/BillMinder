@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BillMinder marketing hero</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      width: 1600px;
+      height: 900px;
+      margin: 0;
+      overflow: hidden;
+      background: #030913;
+    }
+
+    body {
+      position: relative;
+      color: #f4f7ff;
+      background:
+        radial-gradient(circle at 77% 47%, rgba(98, 165, 255, 0.18), transparent 33%),
+        radial-gradient(circle at 62% 86%, rgba(117, 229, 165, 0.08), transparent 26%),
+        linear-gradient(135deg, #040b15 0%, #071424 54%, #030913 100%);
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.17;
+      background-image:
+        linear-gradient(rgba(98, 165, 255, 0.13) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(98, 165, 255, 0.13) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: linear-gradient(90deg, transparent 33%, black 72%, transparent 100%);
+    }
+
+    .copy {
+      position: absolute;
+      z-index: 5;
+      left: 72px;
+      top: 72px;
+      width: 540px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand-mark {
+      width: 74px;
+      height: 74px;
+      overflow: hidden;
+      border: 1px solid rgba(98, 165, 255, 0.28);
+      border-radius: 20px;
+      background: #101c30;
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.34);
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.4);
+    }
+
+    .brand-name {
+      font-size: 28px;
+      font-weight: 750;
+      letter-spacing: -0.5px;
+    }
+
+    .eyebrow {
+      margin-top: 70px;
+      color: #75e5a5;
+      font-size: 17px;
+      font-weight: 750;
+      letter-spacing: 3px;
+    }
+
+    h1 {
+      max-width: 535px;
+      margin: 20px 0 22px;
+      font-size: 72px;
+      font-weight: 760;
+      letter-spacing: -3.4px;
+      line-height: 0.99;
+    }
+
+    .dek {
+      width: 510px;
+      margin: 0;
+      color: #c2cee2;
+      font-size: 24px;
+      line-height: 1.45;
+    }
+
+    .pills {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .pill {
+      padding: 11px 18px 12px;
+      border: 1px solid rgba(98, 165, 255, 0.42);
+      border-radius: 999px;
+      color: #e9f2ff;
+      background: rgba(18, 34, 56, 0.72);
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .stage {
+      position: absolute;
+      z-index: 2;
+      left: 645px;
+      top: 58px;
+      width: 900px;
+      height: 755px;
+    }
+
+    .glow {
+      position: absolute;
+      left: 130px;
+      top: 100px;
+      width: 660px;
+      height: 560px;
+      border-radius: 50%;
+      background: rgba(98, 165, 255, 0.18);
+      filter: blur(92px);
+    }
+
+    .phone {
+      position: absolute;
+      overflow: hidden;
+      border: 7px solid #162a45;
+      border-radius: 34px;
+      background: #020814;
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.58),
+        0 0 0 1px rgba(145, 167, 255, 0.22);
+    }
+
+    .phone::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 27px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .phone img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .phone.left {
+      left: 14px;
+      top: 165px;
+      width: 270px;
+      height: 595px;
+      transform: rotate(-3.4deg);
+      opacity: 0.9;
+    }
+
+    .phone.main {
+      z-index: 3;
+      left: 275px;
+      top: 20px;
+      width: 335px;
+      height: 738px;
+      border-color: #254773;
+      box-shadow:
+        0 38px 100px rgba(0, 0, 0, 0.64),
+        0 0 0 1px rgba(98, 165, 255, 0.42),
+        0 0 90px rgba(98, 165, 255, 0.16);
+    }
+
+    .phone.right {
+      left: 610px;
+      top: 165px;
+      width: 270px;
+      height: 595px;
+      transform: rotate(3.4deg);
+      opacity: 0.9;
+    }
+
+    .footer {
+      position: absolute;
+      z-index: 5;
+      left: 72px;
+      right: 72px;
+      bottom: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #7f9fc6;
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: 0.7px;
+    }
+
+    .footer .topics {
+      color: #77b9ee;
+      letter-spacing: 2.2px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="copy">
+      <div class="brand">
+        <div class="brand-mark"><img src="../../../../logo.png" alt=""></div>
+        <div class="brand-name">BillMinder</div>
+      </div>
+      <div class="eyebrow">PRIVATE ANDROID BILL TRACKER</div>
+      <h1>Know what’s due.<br>Stay ahead of it.</h1>
+      <p class="dek">Track recurring bills, payment history, reminders, and monthly cash flow without linking a bank account.</p>
+      <div class="pills">
+        <div class="pill">Works offline</div>
+        <div class="pill">No account required</div>
+      </div>
+    </section>
+
+    <section class="stage" aria-label="BillMinder app screens">
+      <div class="glow"></div>
+      <div class="phone left"><img src="../../../../docs/screenshots/v2.4.0/calendar.png" alt="Bill calendar"></div>
+      <div class="phone main"><img src="../../../../docs/screenshots/v2.4.0/home.png" alt="BillMinder home"></div>
+      <div class="phone right"><img src="../../../../docs/screenshots/v2.4.0/insights.png" alt="Spending insights"></div>
+    </section>
+
+    <footer class="footer">
+      <span>github.com/SysAdminDoc/BillMinder</span>
+      <span class="topics">REMINDERS • PLANNING • PRIVACY</span>
+    </footer>
+  </main>
+</body>
+</html>

@@ -36,4 +36,4 @@ val CategoryColors = listOf(
 )
 
 fun storedBillColor(value: Long): Color =
-    if (value ushr 32 == 0L) Color(value.toInt()) else Color(value)
+    if (value ushr 32 == 0L) Color(value.toInt()) else Color(value.toULong())

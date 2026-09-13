@@ -1,90 +1,88 @@
-![Version 2.4.0](https://img.shields.io/badge/version-2.4.0-58A6FF?style=for-the-badge)
-![MIT license](https://img.shields.io/badge/license-MIT-4ade80?style=for-the-badge)
-![Android](https://img.shields.io/badge/platform-Android-58A6FF?style=for-the-badge)
+![BillMinder hero](assets/marketing/billminder-hero.png)
 
-# BillMinder v2.4.0
+![Version 2.4.1](https://img.shields.io/badge/version-2.4.1-62A5FF?style=for-the-badge)
+![MIT license](https://img.shields.io/badge/license-MIT-75E5A5?style=for-the-badge)
+![Android 8+](https://img.shields.io/badge/Android-8.0%2B-62A5FF?style=for-the-badge)
+![Offline](https://img.shields.io/badge/network_permission-none-75E5A5?style=for-the-badge)
 
-BillMinder keeps recurring bills, due dates, and payment history in one Android app. It works offline and asks for no network permission.
+# BillMinder
 
-## Screenshots
+BillMinder keeps recurring bills, due dates, and payment history on your phone. No account. No bank connection. No internet permission.
+
+[Download the latest APK](https://github.com/SysAdminDoc/BillMinder/releases/latest) • [See the app](#inside-the-app) • [Build from source](#build-from-source)
+
+## Why BillMinder
+
+Most bill apps begin by asking for financial access. BillMinder takes the opposite approach. You enter the bills you care about, choose when to be reminded, and keep the full record locally.
+
+- Track weekly, biweekly, monthly, quarterly, yearly, or one-time bills.
+- See each real occurrence on the calendar. Missed payments stay overdue instead of vanishing into the next cycle.
+- Set two reminders per bill, then act from the notification with Paid, Snooze, or Tomorrow.
+- Plan with monthly totals, category budgets, cash-flow forecasts, and a 12-month view.
+- Keep bills in their native currencies and use bundled offline exchange rates or your own overrides.
+- Add encrypted receipt images or PDFs. OCR runs on the device.
+
+## Inside the app
 
 | Home | Calendar | Insights |
 | --- | --- | --- |
-| ![Home dashboard](docs/screenshots/v2.4.0/home.png) | ![Monthly calendar](docs/screenshots/v2.4.0/calendar.png) | ![Spending insights](docs/screenshots/v2.4.0/insights.png) |
+| ![Home dashboard showing upcoming and overdue bills](docs/screenshots/v2.4.0/home.png) | ![Monthly bill calendar with due-date status](docs/screenshots/v2.4.0/calendar.png) | ![Forecasts, category totals, and spending trends](docs/screenshots/v2.4.0/insights.png) |
 
-| Add bill | Bill details | Settings |
+| Add a bill | Bill details | Settings |
 | --- | --- | --- |
-| ![Add bill form](docs/screenshots/v2.4.0/add-bill.png) | ![Bill details](docs/screenshots/v2.4.0/bill-detail.png) | ![Settings](docs/screenshots/v2.4.0/settings.png) |
+| ![Add bill form with quick templates](docs/screenshots/v2.4.0/add-bill.png) | ![Bill detail view with payment actions](docs/screenshots/v2.4.0/bill-detail.png) | ![Privacy, reminders, backup, and data settings](docs/screenshots/v2.4.0/settings.png) |
 
-## What it tracks
+## Private by design
 
-- Bills can carry an amount, due date, category, notes, tags, a payment URL, and optional receipt files.
-- Six schedules cover weekly, biweekly, monthly, quarterly, yearly, and one-time bills. Every occurrence stays anchored to the date the user chose.
-- Payment history is tied to the exact occurrence. An unpaid cycle stays overdue instead of disappearing when the next cycle begins.
-- Variable amounts and percentage splits handle utility bills or shared household costs.
-- Each bill keeps its native currency. Dashboard totals use an offline FX snapshot with optional manual overrides.
+BillMinder declares no internet or location permission. It contains no analytics SDK, crash reporter, billing library, advertising code, or bank integration.
 
-The Home page has search, category filters, due-state groups, and one-tap payment actions. Calendar shows the actual occurrences for each day. Monthly totals count every due occurrence, including all weekly dates, and stay aligned across Home, Calendar, forecasting, cash-flow planning, and widgets. Insights covers category totals, budgets, forecasts, annual cost, and a paid-versus-outstanding plan.
+Receipt files stay encrypted in app-private storage. The OCR model ships inside the APK. The optional SMS scanner reads recent payment messages locally and is requested only when you turn it on. If you would rather not grant inbox access, share a single message to BillMinder instead.
 
-## Reminders
+Privacy controls can mask amounts inside the app and replace bill details on notifications, widgets, and the alarm screen. Biometric unlock always keeps a PIN fallback. Repeated incorrect PIN attempts trigger a delay that survives restarts.
 
-BillMinder schedules two optional reminders per bill, and reminders fire at 9:00 in your local time zone. Available timing ranges from the due day to one month ahead.
+## Reminders you can understand
 
-The app declares `USE_EXACT_ALARM`, so Android 12 and newer grant exact alarms without a settings trip. If exact alarms are ever unavailable the reminder still runs: it falls back to an alarm that fires through Doze but is not held to an exact minute, so it can arrive late rather than not at all. Settings shows the live state for notifications and exact alarms.
+BillMinder schedules reminders for 9:00 in your local time zone. Android 12 and newer normally grant its exact-alarm permission automatically. If exact timing is unavailable, the app uses a Doze-aware fallback and tells you the current state in Settings.
 
-The alarm-style full-screen reminder is different. Android 14 stopped granting full-screen alerts to apps outside the calling and alarm categories, so BillMinder starts denied on those versions. Turning the setting on shows a prompt to grant it, and until you do, those reminders arrive as an ordinary heads-up notification instead of quietly doing nothing.
+Android 14 and newer restrict full-screen alerts for most app categories. BillMinder falls back to a normal heads-up notification until you grant that optional access. It does not fail silently.
 
-Notifications include Paid, one-hour snooze, and tomorrow actions. Unpaid bills get a separate overdue alert. Reminders are rebuilt after a reboot, app update, clock change, or timezone change.
+Reminders are rebuilt after a reboot, app update, clock change, or time-zone change. Unpaid bills get a separate overdue alert.
 
-There is also an optional alarm-style due screen and an opt-in local scan of recent payment texts. If you would rather not grant inbox access, share one payment message to BillMinder and it proposes a bill from that instead.
+## Your data stays portable
 
-## Privacy and security
+An encrypted `.bmbak` file carries bills, payment history, split payees, supported settings, and receipt bytes. Restore verifies the whole file before showing a preview, then lets you merge or replace. A bad passphrase or damaged file leaves current data untouched.
 
-- Biometric unlock requires a PIN fallback, so loss of biometric access cannot lock the user out.
-- PIN and duress PIN records use versioned PBKDF2-HMAC-SHA256 with a random salt and 600,000 rounds. Older PIN records migrate after the next successful entry.
-- Five incorrect entries start a persisted wait. Continued failures increase the delay up to one hour, while a successful PIN or biometric unlock clears it.
-- Screenshot protection follows the live lock setting. Turning security on applies it without restarting the app.
-- Private Notifications & Widgets replaces bill names and amounts on external surfaces. Hide Amounts in App masks financial values throughout the read-only UI.
-- Receipt images and PDFs stay encrypted in app-private storage. OCR runs on the device with the bundled ML Kit model.
+CSV import includes a preview, learned column mappings, and presets for Mint, Tiller, and Empower. Exports cover payment history, year-end reports, Bluecoins, YNAB, and Actual Budget. The [portable backup format](docs/BACKUP_FORMAT.md) documents the container and its recovery behavior.
 
-The app declares no internet or location permission, and it makes no network calls: the OCR model ships inside the APK. There is no analytics SDK, crash reporter, billing library, or bank connection.
+Android automatic app-data backup is disabled because a device transfer can copy encrypted receipt files without the device-bound key needed to open them. Use an encrypted `.bmbak` file when moving to another phone.
 
-Everything in the installed app's permission list, and why:
+## Download and install
 
-| Permission | Used for |
+BillMinder is distributed as a signed APK for Android 8.0 and newer.
+
+1. Open the [latest GitHub release](https://github.com/SysAdminDoc/BillMinder/releases/latest).
+2. Download the release APK.
+3. Allow installs from your browser or file manager when Android asks, then open the APK.
+
+There is one build. Optional SMS scanning, full-screen reminders, and exact alarms stay off until you enable the matching feature.
+
+## Permissions, plainly explained
+
+| Permission | Why it exists |
 | --- | --- |
 | `POST_NOTIFICATIONS` | Bill reminders and overdue alerts. |
-| `SCHEDULE_EXACT_ALARM`, `USE_EXACT_ALARM` | Firing a reminder at its scheduled minute. |
-| `USE_FULL_SCREEN_INTENT` | The optional alarm-style due screen. Off until you turn it on. |
-| `READ_SMS` | The optional local scan of recent payment texts. Off until you turn it on, and requested only at that point. Messages are read on the device and nothing about them leaves it. |
-| `RECEIVE_BOOT_COMPLETED` | Rebuilding alarms after a restart. |
-| `VIBRATE`, `WAKE_LOCK` | Delivering a reminder on a sleeping device. |
-| `USE_BIOMETRIC` | Fingerprint and face unlock for the app lock. |
-| `USE_FINGERPRINT` | The pre-Android-9 path of the same unlock, added by androidx.biometric. |
+| `SCHEDULE_EXACT_ALARM`, `USE_EXACT_ALARM` | Delivering a reminder at its scheduled minute. |
+| `USE_FULL_SCREEN_INTENT` | The optional alarm-style due screen. It stays off until enabled. |
+| `READ_SMS` | The optional local scan of recent payment texts. Nothing from the scan leaves the device. |
+| `RECEIVE_BOOT_COMPLETED` | Rebuilding reminders after a restart. |
+| `VIBRATE`, `WAKE_LOCK` | Delivering a reminder while the device is sleeping. |
+| `USE_BIOMETRIC`, `USE_FINGERPRINT` | Fingerprint or face unlock, including the pre-Android-9 compatibility path. |
 | `FOREGROUND_SERVICE` | Added by ML Kit. BillMinder starts no foreground service. |
-| `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | Signature-level, added by AndroidX. Only the app's own process can use it. |
+| `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | Added by AndroidX and restricted to the app's own process. |
 
-`ManifestPermissionsTest` fails the build if the merged manifest gains a permission outside that table, loses one the app depends on, or picks up a network or location permission from a library.
+`ManifestPermissionsTest` fails if a dependency adds an undeclared permission or introduces network or location access.
 
-## Data and portability
-
-CSV import starts with a preview and supports learned column mappings plus Mint, Tiller, and Empower presets. Exports include payment CSV, year-end CSV, and formats for Bluecoins, YNAB, or Actual Budget.
-
-Portable `.bmbak` files include bills, cycle payments, split payees, supported settings, and receipt bytes. Each file is protected with a user passphrase using PBKDF2-HMAC-SHA256 and AES-256-GCM. Restore checks the full file before showing a preview, then offers merge or replace. A bad passphrase, damaged file, duplicate record, or unsupported schema leaves current data unchanged.
-
-Older partial JSON backups from BillMinder 2.4.0 and earlier can still be imported. They contain bills and payments only. The [portable backup format](docs/BACKUP_FORMAT.md) documents the container, included settings, limits, and recovery behavior.
-
-Android's automatic app-data backup is disabled. Its device transfer can restore encrypted receipt files without their device-bound key, which would leave the files unreadable. Use an encrypted `.bmbak` file to move data between devices.
-
-Room stores the live data and has explicit migrations for every shipped schema. An unreadable database is left untouched and shown through the recovery screen.
-
-## Current builds
-
-BillMinder is distributed as a sideloaded APK from GitHub Releases. There is one build and it carries every feature, including the local SMS scanner, full-screen reminders, and `USE_EXACT_ALARM`. Store publishing is not part of the release process.
-
-The build requests no network access. SMS reading, full-screen reminders, and exact-alarm auto-grant stay optional at runtime, so the app asks only once you turn the matching feature on.
-
-## Build locally
+## Build from source
 
 Use JDK 21 and an Android SDK with API 36 installed.
 
@@ -92,34 +90,20 @@ Use JDK 21 and an Android SDK with API 36 installed.
 ./gradlew :app:assembleDebug
 ```
 
-The APK is written under:
-
-```text
-app/build/outputs/apk/debug/
-```
-
-Run the JVM suite and Android lint before installing a build:
+Run the JVM tests and Android lint before installing a build:
 
 ```bash
 ./gradlew test
 ./gradlew lint
 ```
 
-### Signed release APKs
-
-Copy the signing template and enter credentials for a keystore you control:
-
-```bash
-cp keystore.properties.example keystore.properties
-```
-
-The file is already ignored by Git. It accepts `storeFile`, `storePassword`, `keyAlias`, and `keyPassword`.
+For a signed release, copy `keystore.properties.example` to `keystore.properties` and enter credentials for a keystore you control. The real file is ignored by Git.
 
 ```bash
 ./gradlew :app:assembleRelease
 ```
 
-The task stops with a direct error when signing details are missing. A successful build writes a signed, minified APK to `app/build/outputs/apk/release/`, and that APK is what a GitHub release ships.
+The signed APK is written to `app/build/outputs/apk/release/`.
 
 ## License
 

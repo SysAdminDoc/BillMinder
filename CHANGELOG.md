@@ -4,6 +4,10 @@ All notable changes to BillMinder will be documented in this file.
 
 ## [Unreleased]
 
+## [v2.4.1]: 2026-09-13
+
+- Added a repository hero, clearer product positioning, direct download guidance, and a shorter README built around real app screenshots.
+- Fixed newly selected category colors losing their alpha channel after a bill was saved, which made category icons disappear from Home, Calendar, Insights, and Bill Details.
 - A bill's payment link is now opened only when it is a web address. Anything else is refused with an explanation instead of being handed to whatever app claims the scheme, the destination host is named as the link opens, and a device with nothing able to open it says so.
 - Full-screen reminders no longer fail silently on Android 14 and newer, which withhold that permission from apps outside the calling and alarm categories. The reminder falls back to a normal heads-up notification, the setting says so, and a row appears that opens the screen where the permission can be granted.
 - Opening a receipt no longer leaves the decrypted copy sitting in the cache. It is deleted and its temporary read permission revoked as soon as you return to the bill, or when you leave the screen without coming back.

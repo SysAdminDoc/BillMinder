@@ -770,7 +770,7 @@ fun SettingsScreen(
                 subtitle = "Private bill tracking and practical reminders",
                 icon = Icons.Filled.Info
             ) {
-                Text("v2.4.0", style = MaterialTheme.typography.labelLarge, color = CatBlue)
+                Text("v2.4.1", style = MaterialTheme.typography.labelLarge, color = CatBlue)
             }
         }
 

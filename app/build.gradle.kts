@@ -37,8 +37,8 @@ android {
         applicationId = "com.sysadmindoc.billminder"
         minSdk = 26
         targetSdk = 36
-        versionCode = 8
-        versionName = "2.4.0"
+        versionCode = 9
+        versionName = "2.4.1"
     }
 
     signingConfigs {
